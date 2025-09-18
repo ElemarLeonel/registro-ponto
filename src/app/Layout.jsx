@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+
 // Propriedade com props
 function Titulo(props){
     return(
@@ -10,11 +12,11 @@ function Titulo(props){
 
 // Forma desestruturada: Trago as propriedades que realmente vou utilizar 
 // de um objeto
-function Titulo2({ nome, cor, idade, ativo }) {
+function Titulo2({ nome = "Elemar", cor, idade, ativo }) {
     return(
         <div>
             {/* Estilização com JSX */}
-            <h1 style={{ color: cor, backgroundColor: cor }}>
+            <h1 style={{ color: cor }}>
                 {/* IF Ternário: Passa uma condicional IF dentro do JSX */}
                 { ativo ? "Ativo" : nome}
             </h1>
@@ -23,11 +25,46 @@ function Titulo2({ nome, cor, idade, ativo }) {
     )
 }
 
+// Componente com filhos
+function Saudacao({ children }) {
+    return(
+        <div>
+            { children }
+        </div>
+    )
+}
+
+function Contador(){
+    // nome: valor da propriedade
+    // setNome: função que é responsável por alterar o nome.
+    const [nome, setNome] = useState("");
+    const [ativo, setAtivo] = useState(false);
+
+    // 1º parâmetro: função que será executada
+    // 2º parâmetro: qual(is) propriedade(s) serão utilizadas para re-renderizar o componente
+    useEffect(() => {
+        console.log("Re-renderizei")
+        document.title = `Seu nome é ${nome}`
+    }, [nome])
+
+    return(
+        <>
+            <p>Meu nome é { nome }</p>
+            <button onClick={() => setNome("Elemar")}>Trocar de nome</button>
+            <button onClick={() => setAtivo(true)}>Trocar de status</button>
+        </>
+    )
+}
+
 export default function Layout(){
     return(
         <div>
            <Titulo nome="Rafael" idade={20} cor="#F0F" />
-           <Titulo2 nome="Elemar" idade={25} cor="#FF0" ativo={true} />
+           <Titulo2 nome="Lucas" idade={25} cor="#fff" ativo={false} />
+           <Saudacao>
+                <h2>Teste</h2>
+           </Saudacao>
+           <Contador />
         </div>
     )
 }
