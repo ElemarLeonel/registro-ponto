@@ -48,11 +48,17 @@ function Contador(){
     }, [nome])
 
     return(
-        <>
-            <p>Meu nome é { nome }</p>
-            <button onClick={() => setNome("Elemar")}>Trocar de nome</button>
+        <div className="flex items-center justify-center border border-black">
+            <p className="font-bold">Meu nome é { nome }</p>
+            {/* Cor de fundo pink na tonalidade 300 */}
+            {/* Cor do texto branca */}
+            {/* Espaçamento Eixo X - 3.5 (x4) - 14px */}
+            <button className="bg-pink-300 text-white px-3.5"
+            // Mesmo efeito com a propriedade style
+            style={{ backgroundColor: "#FDA5D5", color: "white", paddingInline: "14px" }} 
+            onClick={() => setNome("Elemar")}>Trocar de nome</button>
             <button onClick={() => setAtivo(true)}>Trocar de status</button>
-        </>
+        </div>
     )
 }
 
