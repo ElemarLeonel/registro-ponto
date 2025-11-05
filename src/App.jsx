@@ -1,18 +1,34 @@
-// JSX: Extensão do JavaScript para criacao de HTML
-import './App.css'
-import Layout from './app/Layout'
-import { Auth } from './components/Auth'
+import { Auth } from "@/components/Auth";
+import { Layout } from "@/app/Layout";
+import { Dashboard } from "@/components/Dashboard";
+import { useAuth } from "@/hooks/useAuth";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
-// Por padrão, os componentes são tratados como
-// Component Function, onde as funções sao chamadas 
-// como componentes
-export default function App() {
-  return(
-    // React não aceita mais de 1 componente pai
-    // Fragment <>: aceita múltiplos elementos
-    <>
-      {/* <Layout /> */}
-      <Auth />
-    </>
-  )
+function App() {
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-600"></div>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <Auth />;
+  }
+
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />} path="/">
+          <Route index element={<Dashboard />} />
+        </Route>
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
+  );
 }
+
+export default App;

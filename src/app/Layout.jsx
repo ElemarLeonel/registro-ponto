@@ -1,76 +1,115 @@
-import { useEffect, useState } from "react";
+import React, { useState } from "react";
+import { LogOut, User, ChevronDown, Settings } from "lucide-react";
+import { useAuth } from "../hooks/useAuth";
+import { usePermissions } from "../hooks/usePermissions";
+// import { UserProfileModal } from "../components/UserProfileModal";
+import { Sidebar, SidebarProvider } from "../components/ui/Sidebar";
+import { Outlet } from "react-router-dom";
 
-// Propriedade com props
-function Titulo(props){
-    return(
-        <div>
-            <h1 style={{ color: props.cor }}>{props.nome}</h1>
-            <p>{props.idade}</p>
+export const Layout = () => {
+  const { user, userProfile, signOut } = useAuth();
+  const { isAdmin } = usePermissions();
+  const [showProfileDropdown, setShowProfileDropdown] = useState(false);
+//   const [showProfileModal, setShowProfileModal] = useState(false);
+  // const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+
+  const handleSignOut = async () => {
+    await signOut();
+  };
+
+  return (
+    <SidebarProvider>
+      <div className="min-h-screen bg-gray-50 flex">
+        {/* Sidebar */}
+        {/* <Sidebar
+          isCollapsed={sidebarCollapsed}
+          onToggleCollapse={() => setSidebarCollapsed(!sidebarCollapsed)}
+          showAdminSection={isAdmin()}
+        /> */}
+
+        {/* Main Content */}
+        <div className="flex-1 flex flex-col">
+          {/* Header */}
+          <header className="bg-white shadow-sm border-b border-gray-200">
+            <div className="px-6 py-4">
+              <div className="flex justify-end items-center">
+                <div className="flex items-center space-x-4">
+                  <div className="relative">
+                    <button
+                      onClick={() => setShowProfileDropdown(!showProfileDropdown)}
+                      className="flex items-center space-x-2 px-3 py-2 text-sm font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100 rounded-md transition-colors"
+                    >
+                      <User className="w-5 h-5 text-gray-500" />
+                      <div className="text-right">
+                        <div className="text-xs text-gray-500">
+                          {isAdmin() && (
+                            <span className="ml-2 px-2 py-0.5 bg-orange-100 text-orange-800 rounded-full text-xs font-medium">
+                              Admin
+                            </span>
+                          )}
+                        </div>
+                        <div className="text-sm font-medium text-gray-700">
+                          {userProfile?.full_name ||
+                            user?.user_metadata?.full_name ||
+                            user?.email}
+                        </div>
+                      </div>
+                      <ChevronDown className="w-4 h-4 text-gray-400" />
+                    </button>
+
+                    {/* Dropdown Menu */}
+                    {showProfileDropdown && (
+                      <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg border border-gray-200 z-50">
+                        <div className="py-1">
+                          <button
+                            onClick={() => {
+                              // setShowProfileModal(true);
+                              setShowProfileDropdown(false);
+                            }}
+                            className="flex items-center space-x-2 w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors"
+                          >
+                            <Settings className="w-4 h-4" />
+                            <span>Editar Perfil</span>
+                          </button>
+                          <hr className="my-1" />
+                          <button
+                            onClick={handleSignOut}
+                            className="flex items-center space-x-2 w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors"
+                          >
+                            <LogOut className="w-4 h-4" />
+                            <span>Sair</span>
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          {/* Click outside to close dropdown */}
+          {showProfileDropdown && (
+            <div
+              className="fixed inset-0 z-40"
+              onClick={() => setShowProfileDropdown(false)}
+            />
+          )}
+
+          {/* User Profile Modal */}
+          {/* {showProfileModal && (
+            <UserProfileModal
+              isOpen={showProfileModal}
+              onClose={() => setShowProfileModal(false)}
+            />
+          )} */}
+
+          {/* Main Content */}
+          <main className="flex-1 p-6">
+            <Outlet />
+          </main>
         </div>
-    )
-}
-
-// Forma desestruturada: Trago as propriedades que realmente vou utilizar 
-// de um objeto
-function Titulo2({ nome = "Elemar", cor, idade, ativo }) {
-    return(
-        <div>
-            {/* Estilização com JSX */}
-            <h1 style={{ color: cor }}>
-                {/* IF Ternário: Passa uma condicional IF dentro do JSX */}
-                { ativo ? "Ativo" : nome}
-            </h1>
-            <p>{idade}</p>
-        </div>
-    )
-}
-
-// Componente com filhos
-function Saudacao({ children }) {
-    return(
-        <div>
-            { children }
-        </div>
-    )
-}
-
-function Contador(){
-    // nome: valor da propriedade
-    // setNome: função que é responsável por alterar o nome.
-    const [nome, setNome] = useState("");
-    const [ativo, setAtivo] = useState(false);
-
-    // 1º parâmetro: função que será executada
-    // 2º parâmetro: qual(is) propriedade(s) serão utilizadas para re-renderizar o componente
-    useEffect(() => {
-        console.log("Re-renderizei")
-        document.title = `Seu nome é ${nome}`
-    }, [nome])
-
-    return(
-        <div className="flex items-center justify-center border border-black">
-            <p className="font-bold">Meu nome é { nome }</p>
-            {/* Cor de fundo pink na tonalidade 300 */}
-            {/* Cor do texto branca */}
-            {/* Espaçamento Eixo X - 3.5 (x4) - 14px */}
-            <button className="bg-pink-300 text-white px-3.5"
-            // Mesmo efeito com a propriedade style
-            style={{ backgroundColor: "#FDA5D5", color: "white", paddingInline: "14px" }} 
-            onClick={() => setNome("Elemar")}>Trocar de nome</button>
-            <button onClick={() => setAtivo(true)}>Trocar de status</button>
-        </div>
-    )
-}
-
-export default function Layout(){
-    return(
-        <div>
-           <Titulo nome="Rafael" idade={20} cor="#F0F" />
-           <Titulo2 nome="Lucas" idade={25} cor="#fff" ativo={false} />
-           <Saudacao>
-                <h2>Teste</h2>
-           </Saudacao>
-           <Contador />
-        </div>
-    )
-}
+      </div>
+    </SidebarProvider>
+  );
+};
