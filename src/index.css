@@ -77,6 +77,28 @@ button:focus-visible {
 /* ---break---
 */
 
+@theme{
+  --color-primary-50: #fff0e6;
+
+  --color-primary-100: #ffcfb1;
+
+  --color-primary-200: #ffb88b;
+
+  --color-primary-300: #fe9756;
+
+  --color-primary-400: #fe8335;
+
+  --color-primary-500: #fe6403;
+
+  --color-primary-600: #e75b03;
+
+  --color-primary-700: #b44702;
+
+  --color-primary-800: #8c3702;
+
+  --color-primary-900: #6b2a01;
+}
+
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
 
@@ -155,26 +177,6 @@ button:focus-visible {
 :root {
   --radius: 0.625rem;
 
-  --color-primary-50: #fff0e6;
-
-  --color-primary-100: #ffcfb1;
-
-  --color-primary-200: #ffb88b;
-
-  --color-primary-300: #fe9756;
-
-  --color-primary-400: #fe8335;
-
-  --color-primary-500: #fe6403;
-
-  --color-primary-600: #e75b03;
-
-  --color-primary-700: #b44702;
-
-  --color-primary-800: #8c3702;
-
-  --color-primary-900: #6b2a01;
-
   --background: oklch(1 0 0);
 
   --foreground: oklch(0.145 0 0);
@@ -245,26 +247,6 @@ button:focus-visible {
   --primary: var(--color-primary-500);
 
   --primary-foreground: white;
-
-  --color-primary-50: #fff0e6;
-
-  --color-primary-100: #ffcfb1;
-
-  --color-primary-200: #ffb88b;
-
-  --color-primary-300: #fe9756;
-
-  --color-primary-400: #fe8335;
-
-  --color-primary-500: #fe6403;
-
-  --color-primary-600: #e75b03;
-
-  --color-primary-700: #b44702;
-
-  --color-primary-800: #8c3702;
-
-  --color-primary-900: #6b2a01;
 
   --background: oklch(0.145 0 0);
 
