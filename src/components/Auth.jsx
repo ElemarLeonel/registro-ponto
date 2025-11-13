@@ -1,4 +1,5 @@
 import { useState } from "react"
+import DocumentMaskInput from "@/components/DocumentMaskInput";
 import { Eye, EyeOff, LogIn, UserPlus } from "lucide-react";
 
 export const Auth = () => {
@@ -135,11 +136,11 @@ export const Auth = () => {
               </div>
             </div>
 
-            {error && (
+            {/* {error && (
               <div className="text-red-600 text-sm bg-red-50 p-3 rounded-md">
                 {error}
               </div>
-            )}
+            )} */}
 
             <button
               type="submit"
